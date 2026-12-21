@@ -1,0 +1,14 @@
+# Dependencies (created in Module 5 by npm install)
+node_modules/
+
+# Secrets - never upload database passwords to GitHub
+.env
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/

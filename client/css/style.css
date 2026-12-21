@@ -1,0 +1,128 @@
+/* ==========================================================
+   EchoDigest - Main Stylesheet
+   Module 1: design tokens (colors, fonts, spacing) + reset +
+   a temporary setup-page style. Later modules add more
+   sections BELOW this file's existing content.
+   ========================================================== */
+
+/* ---------- 1. Design tokens (CSS variables) ---------- */
+:root {
+  /* Brand colors (original EchoDigest palette) */
+  --color-ink: #0e1b3d;        /* deep navy - main brand color */
+  --color-ink-soft: #1d2d5c;   /* lighter navy for hover/cards */
+  --color-echo: #2ec4b6;       /* teal - "echo wave" accent */
+  --color-spark: #ff8a4c;      /* warm orange - highlight/buttons */
+
+  /* Neutral colors */
+  --color-bg: #f6f8fc;         /* page background */
+  --color-surface: #ffffff;    /* cards */
+  --color-text: #1a2238;       /* main text */
+  --color-muted: #5f6b85;      /* secondary text */
+  --color-border: #e1e6f0;     /* borders and lines */
+
+  /* Status colors */
+  --color-success: #1f9d6b;
+  --color-warning: #c77a00;
+
+  /* Typography (system fonts, no external downloads) */
+  --font-main: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+
+  /* Spacing and shape */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(14, 27, 61, 0.08);
+}
+
+/* ---------- 2. Basic reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--color-ink);
+}
+
+/* ---------- 3. Temporary Module 1 setup page ---------- */
+.setup-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-3);
+  gap: var(--space-1);
+}
+
+.setup-page h1 {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  color: var(--color-ink);
+  letter-spacing: -0.5px;
+}
+
+.accent {
+  color: var(--color-echo);
+}
+
+.tagline {
+  color: var(--color-muted);
+  font-size: 1.15rem;
+  margin-bottom: var(--space-2);
+}
+
+.setup-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-3);
+  max-width: 480px;
+  width: 100%;
+}
+
+.setup-card h2 {
+  font-size: 1.15rem;
+  margin-bottom: var(--space-1);
+  color: var(--color-ink);
+}
+
+.setup-card p + p {
+  margin-top: var(--space-1);
+}
+
+.status {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.status-pending {
+  background: #fff4e5;
+  color: var(--color-warning);
+}
+
+.status-ok {
+  background: #e3f7ee;
+  color: var(--color-success);
+}

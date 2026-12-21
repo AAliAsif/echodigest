@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="EchoDigest logo">
+  <!-- Rounded navy badge -->
+  <rect x="4" y="4" width="88" height="88" rx="22" fill="#0e1b3d"/>
+  <!-- Source dot (the voice) -->
+  <circle cx="30" cy="48" r="7" fill="#ff8a4c"/>
+  <!-- Three echo arcs getting smaller = long audio condensed to key points -->
+  <path d="M44 34 A20 20 0 0 1 44 62" fill="none" stroke="#2ec4b6" stroke-width="6" stroke-linecap="round"/>
+  <path d="M56 26 A32 32 0 0 1 56 70" fill="none" stroke="#2ec4b6" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+  <path d="M68 18 A44 44 0 0 1 68 78" fill="none" stroke="#2ec4b6" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
+</svg>
