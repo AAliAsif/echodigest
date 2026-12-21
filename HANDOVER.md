@@ -4,35 +4,52 @@ Date: 2026-12-21
 
 ## Completed
 
-Modules 1 and 2. Module 2 provides the homepage and responsive navigation.
+Modules 1-8 have been implemented in the project. Modules 6-8 were completed together after the user requested all remaining modules at once.
 
-## Currently Working
+## Current App Behavior
 
-- `client/index.html` contains the homepage: responsive navigation, hero, six category cards, three fictional sample episode cards, How It Works and footer.
-- `client/css/style.css` preserves Module 1 design variables and styles the homepage for desktop, tablet and mobile.
-- `client/js/main.js` controls the accessible mobile menu and current footer year.
-- Login and Sign Up links lead to an on-page note that these account features are planned for Module 7.
+- Express serves the site from `http://localhost:3000/` and exposes REST APIs.
+- MySQL-backed API endpoints provide categories, search/filter results and episode detail/takeaways.
+- Users can register, log in, log out, save episodes, view their library and remove saved episodes.
+- Passwords are bcrypt hashes. Session cookies are HTTP-only and SameSite Lax.
+- Explore and episode detail pages use the API. Login, register and library pages use the authentication/favorites APIs.
+- `DATABASE_SCHEMA.sql` seeds six fictional podcast episode records and does not drop an existing database.
 
-## Incomplete / Limitations
+## Files Added or Updated for Modules 6-8
 
-- Explore, search, category filtering, episode detail pages and full summaries are not implemented yet.
-- The displayed episodes are fictional sample content. No audio is processed and no AI summaries are generated.
-- Login, registration, backend APIs and database connection do not exist yet.
-- Git status/push could not be checked because Git is unavailable in the current command environment. No commit or push was made.
+- `server/config/db.js` - MySQL connection pool
+- `server/.env.example` - local configuration template; actual `.env` is ignored
+- `server/routes/api.js` - MySQL category, episode list/search/filter and detail queries
+- `server/routes/auth.js` - register, login, logout and current-user routes
+- `server/routes/favorites.js` - protected favorites list/add/remove routes
+- `server/app.js`, `server/package.json`, `server/package-lock.json`
+- `client/explore.html`, `client/js/explore.js` - API powered Explore
+- `client/podcast.html`, `client/js/podcast.js` - API powered detail and save action
+- `client/login.html`, `client/register.html`, `client/library.html`
+- `client/js/auth.js`, `client/js/library.js`
+- `client/index.html`, `client/css/style.css`
+- `DATABASE_SCHEMA.sql`, `README.md`, `PROGRESS.md`, `HANDOVER.md`
+- Removed browser and server in-memory sample data modules after API/database migration.
 
-## Files Changed for Module 2
+## Verified
 
-- `client/index.html`
-- `client/css/style.css`
-- `client/js/main.js`
-- `README.md`
-- `PROGRESS.md`
-- `HANDOVER.md`
+- JavaScript syntax check passed for all 10 source files using `node --check`.
+- Local server smoke check served the homepage with HTTP 200.
+- npm dependency installation completed and reported no known vulnerabilities at installation time.
+- Responsive styles are present for homepage, Explore, detail, account and library screens.
 
-## Exact Next Module
+## Needs Local MySQL Setup
 
-After the user tests and confirms Module 2, start **Module 3: Explore page, search and category filters**. Create the explore page and clearly labeled temporary JavaScript sample data; do not build backend functionality in that module.
+The database health check returned HTTP 500 because no local MySQL password is configured (access for `root` without a password was denied). Database queries and end-to-end account/favorites flows remain unverified until the user configures MySQL. User should:
 
-## Test Module 2
+1. Install/start MySQL Server.
+2. Run `DATABASE_SCHEMA.sql` once in MySQL Workbench.
+3. Copy `server/.env.example` to `server/.env`, then set DB credentials and a private `SESSION_SECRET`.
+4. Start the app from `server/` with `npm.cmd start`.
+5. Check `http://localhost:3000/api/health`, create an account, save an episode, and remove it from My Library.
 
-Open `client/index.html` in a browser. Check the page at desktop and narrow/mobile widths. On mobile, open and close the menu, use Escape to close it, and follow a nav link. Confirm the Login and Sign Up links clearly say accounts are not available yet.
+Do not commit or share `server/.env`. `express-session` uses its in-memory development store, so sessions clear when the server restarts; this is suitable for this class project demo, not production hosting.
+
+## Current Next Step
+
+No new module remains. Complete the local MySQL setup above and review the site. Changes are not committed or pushed.

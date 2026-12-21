@@ -2,34 +2,71 @@
 
 **Listen Less. Learn More.**
 
-EchoDigest is a university semester project: a podcast knowledge platform where users can explore topics and read short episode summaries and takeaways. The homepage's episode content is fictional sample material. The project does not process audio or generate AI summaries.
+EchoDigest is a university semester project: a podcast knowledge platform where users can explore topics, read short summaries and save episodes. Podcast and summary data is fictional sample content, manually written for this project. The site does not process audio or generate AI summaries.
 
 ## Technology Stack
 
 - Frontend: HTML5, CSS3 and Vanilla JavaScript
-- Planned backend: Node.js, Express.js and REST APIs
-- Planned database: MySQL
+- Backend: Node.js and Express.js REST APIs
+- Database: MySQL
 
-## Current Status
+## Run the Project Locally
 
-Modules 1 and 2 are implemented. Module 2 adds a responsive homepage and navigation. See `PROGRESS.md` and `HANDOVER.md` for status and next steps.
+1. Install Node.js 18 or newer and MySQL Server.
+2. In MySQL Workbench, open and run `DATABASE_SCHEMA.sql` once. It creates and seeds the `echodigest` database.
+3. In PowerShell, go to the `server` folder and install the packages:
 
-## Run and Check the Homepage
+```powershell
+npm.cmd install
+Copy-Item .env.example .env
+```
 
-1. Open `client/index.html` in a modern browser.
-2. Review the homepage at desktop and mobile widths.
-3. At mobile width, test the menu button, Escape key and navigation links.
-4. Check that Login and Sign Up explain that accounts are planned for Module 7.
+4. Edit `server/.env` with your local MySQL user and password. Set a private, long `SESSION_SECRET`. Do not commit `.env` or share its values.
+5. Start the application from the `server` folder:
 
-No installation or backend server is needed for Modules 1-2.
+```powershell
+npm.cmd start
+```
+
+6. Open `http://localhost:3000/`. Pages and API use the same server origin.
+
+## Main Pages
+
+- `/` - homepage
+- `/explore.html` - search and category filters
+- `/login.html` and `/register.html` - account forms
+- `/library.html` - saved episodes (requires login)
+
+## REST API
+
+- `GET /api/health` - checks the MySQL connection
+- `GET /api/categories`
+- `GET /api/podcasts?search=interview&category=Career`
+- `GET /api/episodes/1`
+- `GET /api/auth/me`
+- `POST /api/auth/register` with `fullName`, `email`, `password`
+- `POST /api/auth/login` with `email`, `password`
+- `POST /api/auth/logout`
+- `GET /api/favorites` (login required)
+- `POST /api/favorites` with `episodeId` (login required)
+- `DELETE /api/favorites/1` (login required)
+
+API responses use JSON. Prepared SQL statements are used for values supplied by users. Passwords are hashed before storage. Authentication uses an HTTP-only session cookie.
+
+## Checks Completed
+
+- `node --check` passed for all 10 JavaScript source files.
+- The local Express server served the homepage with HTTP 200.
+- npm dependency installation completed and reported no known vulnerabilities at install time.
+- The database health check returned HTTP 500 because no local MySQL password was configured. End-to-end database and account checks require local MySQL and correct `.env` values.
 
 ## Git Commands
 
-After reviewing and testing the changes, run these from the project folder:
+After configuring MySQL and reviewing the app, run from the project folder:
 
 ```bash
-git add client/index.html client/css/style.css client/js/main.js README.md PROGRESS.md HANDOVER.md
-git commit -m "Created homepage and navigation"
+git add client server DATABASE_SCHEMA.sql README.md PROGRESS.md HANDOVER.md
+git commit -m "Completed EchoDigest full stack modules"
 git push
 ```
 
@@ -37,5 +74,5 @@ git push
 
 - `PROJECT_CONTEXT.md` - project requirements and architecture
 - `PROGRESS.md` - module status
-- `HANDOVER.md` - current behavior, limitations and next module
-- `DATABASE_SCHEMA.sql` - planned MySQL schema (not connected yet)
+- `HANDOVER.md` - current behavior and any remaining local setup
+- `DATABASE_SCHEMA.sql` - MySQL tables and fictional seed data

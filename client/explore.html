@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore sample podcast episodes by topic or search for an idea you want to learn about.">
+  <title>Explore Podcasts | EchoDigest</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/explore.js" defer></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-layout">
+      <a class="brand" href="index.html" aria-label="EchoDigest home">
+        <img src="assets/images/logo.svg" alt="" width="44" height="44">Echo<span>Digest</span>
+      </a>
+      <button type="button" class="menu-toggle" aria-label="Open navigation menu" aria-controls="main-nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html" aria-current="page">Explore</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="library.html">My Library</a>
+        <a href="login.html">Log in</a>
+        <a class="button button-nav" href="register.html">Sign up</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="explore-hero">
+      <div class="container">
+        <p class="hero-kicker"><span></span> Your next good idea starts here</p>
+        <h1>Explore podcasts</h1>
+        <p>Browse fictional sample episodes by topic or search for something you want to learn.</p>
+      </div>
+    </section>
+
+    <section class="explore-content" aria-labelledby="browse-heading">
+      <div class="container">
+        <h2 class="visually-hidden" id="browse-heading">Browse sample podcast episodes</h2>
+        <form class="search-form" role="search" id="episode-search-form">
+          <label for="episode-search">Search episodes</label>
+          <div class="search-row">
+            <input id="episode-search" name="search" type="search" placeholder="Try “interview” or “technology”" autocomplete="off">
+            <button class="button button-primary" type="submit">Search</button>
+          </div>
+        </form>
+
+        <div class="filter-heading"><h2>Browse by topic</h2><button type="button" class="clear-filters" id="clear-filters">Clear filters</button></div>
+        <div class="filter-list" id="category-filters" aria-label="Filter episodes by category"></div>
+
+        <div class="results-heading">
+          <h2>Sample episodes</h2>
+          <p id="results-count" aria-live="polite"></p>
+        </div>
+        <div class="episode-grid explore-grid" id="episode-results"></div>
+        <div class="empty-state error-state" id="load-error" hidden>
+          <h3>Could not load episodes</h3>
+          <p id="load-error-message">Check that the EchoDigest server and database are running.</p>
+          <button type="button" class="button button-primary" id="retry-load">Try again</button>
+        </div>
+        <div class="empty-state" id="empty-state" hidden>
+          <h3>No episodes found</h3>
+          <p>Try another search or clear the selected topic.</p>
+          <button type="button" class="button button-primary" id="empty-clear">Show all episodes</button>
+        </div>
+        <p class="sample-note">These are fictional sample entries for the project. Full episode pages and summaries are planned for Module 4.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <div><a class="brand" href="index.html"><img src="assets/images/logo.svg" alt="" width="44" height="44">Echo<span>Digest</span></a><p>Useful ideas from long conversations.</p></div>
+      <div class="footer-links"><a href="explore.html">Explore</a><a href="index.html#categories">Categories</a><a href="index.html#how-it-works">How it works</a></div>
+    </div>
+    <div class="container footer-bottom"><p>© <span id="current-year">2026</span> EchoDigest · University semester project</p><a href="#top">Back to top ↑</a></div>
+  </footer>
+</body>
+</html>

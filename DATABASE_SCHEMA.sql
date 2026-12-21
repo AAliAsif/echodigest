@@ -1,14 +1,10 @@
 -- ==========================================================
 -- EchoDigest - DATABASE_SCHEMA.sql
--- STATUS: PLANNED (written in Module 1, NOT yet connected).
--- The Express backend (Module 5) and the real MySQL connection
--- (Module 6) come later. Until then this file is documentation.
--- Module 6 will test it, expand the sample data and update it.
+-- STATUS: Module 6 schema for the local MySQL database.
 -- Run in MySQL Workbench or: mysql -u root -p < DATABASE_SCHEMA.sql
 -- ==========================================================
 
-DROP DATABASE IF EXISTS echodigest;
-CREATE DATABASE echodigest CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS echodigest CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE echodigest;
 
 -- ----------------------------------------------------------
@@ -100,11 +96,11 @@ CREATE TABLE favorites (
 ) ENGINE=InnoDB;
 
 -- ==========================================================
--- SAMPLE DATA (starter set - Module 6 will expand it)
+-- SAMPLE DATA (fictional demo records used by the API)
 -- All podcasts, hosts and summaries below are FICTIONAL demo
 -- content written for this project. They are not real shows.
--- users are NOT seeded: accounts are created by registration
--- (Module 7) so passwords are hashed properly.
+-- users are NOT seeded: accounts are created through registration
+-- so passwords are hashed before storage.
 -- ==========================================================
 
 INSERT INTO categories (category_id, name, slug, description) VALUES
@@ -154,7 +150,7 @@ INSERT INTO takeaways (episode_id, takeaway_text, sort_order) VALUES
  (6, 'Sleep and breaks improve how well you remember.', 2);
 
 -- ==========================================================
--- Handy test queries (for Module 6 testing)
+-- Handy queries for checking the local database
 -- ==========================================================
 -- SELECT p.title, c.name FROM podcasts p JOIN categories c ON p.category_id = c.category_id;
 -- SELECT e.title, s.summary_text FROM episodes e JOIN summaries s ON s.episode_id = e.episode_id;

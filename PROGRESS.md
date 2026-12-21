@@ -4,8 +4,8 @@ Last updated: 2026-12-21
 
 ## Status
 
-- **Completed modules:** Modules 1 and 2 (Module 2 implementation is ready for user testing).
-- **Current module:** none active. Waiting for user testing/confirmation before Module 3.
+- **Completed modules:** Modules 1-5.
+- **Modules 6-8:** Implemented together; local MySQL configuration and end-to-end confirmation remain for the user environment.
 - **GitHub push:** Not verified. No commit or push was made.
 
 ## Module Checklist
@@ -13,32 +13,30 @@ Last updated: 2026-12-21
 | Module | Status |
 |---|---|
 | 1. Project setup and basic structure | Complete |
-| 2. Homepage and navigation | Implemented; awaiting user testing |
-| 3. Explore podcasts and categories | Not started |
-| 4. Podcast details and summaries | Not started |
-| 5. Express backend and REST APIs | Not started |
-| 6. MySQL design and connection | Not started (schema drafted) |
-| 7. Integration, authentication, favourites | Not started |
-| 8. Testing, responsive design, final docs | Not started |
+| 2. Homepage and navigation | Complete |
+| 3. Explore podcasts and categories | Complete |
+| 4. Podcast details and summaries | Complete |
+| 5. Express backend and REST APIs | Complete |
+| 6. MySQL design and connection | Implemented; requires local MySQL setup to confirm |
+| 7. Frontend integration, authentication, favourites | Implemented; requires local MySQL setup to confirm |
+| 8. Testing, responsive design, final docs | Source syntax checked; end-to-end checks require local MySQL |
 
-## Module 2 - Completed
+## Modules 6-8 - Completed Work
 
-- Built a responsive homepage with branding, navigation, hero, six topic cards, three fictional featured episode cards, How It Works section and footer.
-- Added a mobile menu with accessible expanded state, Escape handling, link-close behavior and desktop breakpoint reset.
-- Added Login and Sign Up links that explain accounts are not available until Module 7.
-- Featured sample content uses the requested shows: The Startup Shortcut, Byte Sized and Career Compass.
-- Updated the footer year through JavaScript.
-- No backend, authentication, search, filters or database functionality was added.
+- Added a MySQL connection pool configured through `server/.env` and a tracked `.env.example` template.
+- Made schema initialization safer by replacing the database drop with `CREATE DATABASE IF NOT EXISTS`.
+- Replaced in-memory API records with parameterized MySQL queries for categories, episode search/filter and episode detail/takeaways.
+- Added registration, login, logout and current-account endpoints. Passwords are hashed with bcrypt and sessions use an HTTP-only cookie.
+- Added protected favorite list/add/remove endpoints and frontend account, library and save/remove flows.
+- Connected Explore and episode pages to the Express API and added loading/error states.
+- Added responsive login, registration and library layouts and updated setup documentation.
+- Ran `node --check` successfully on all 10 JavaScript source files. A local HTTP smoke check returned the homepage with HTTP 200. npm install reported 0 known vulnerabilities at install time.
 
-## Files Changed in Module 2
+## Remaining Local Setup
 
-- `client/index.html`
-- `client/css/style.css`
-- `client/js/main.js`
-- `README.md`
-- `PROGRESS.md`
-- `HANDOVER.md`
+1. Install MySQL Server if it is not already installed.
+2. Run `DATABASE_SCHEMA.sql` once in MySQL Workbench.
+3. Copy `server/.env.example` to `server/.env` and enter local MySQL settings plus a private session secret.
+4. From `server/`, run `npm.cmd start`, then check `http://localhost:3000/api/health` and the account/favorites flows.
 
-## Next
-
-Test the homepage using the steps in `README.md`. After the user confirms Module 2, the next module is Module 3: Explore page, search and category filters.
+The database health check returned HTTP 500 because the workspace has no MySQL password configured (`root` access was denied). Database queries and browser account/favorites flows need the user's local MySQL settings. `.env` is ignored by Git and should stay private.
