@@ -1,41 +1,38 @@
-# HANDOVER.md - End of Module 1
+# EchoDigest - Handover
 
 Date: 2026-12-21
 
 ## Completed
 
-Module 1: project setup and basic structure.
+Modules 1 and 2. Module 2 provides the homepage and responsive navigation.
 
-## Working
+## Currently Working
 
-- Folder structure matches `PROJECT_CONTEXT.md`.
-- `client/index.html` opens in a browser with the logo, name, tagline, styled card, and an "JavaScript is working" badge.
-- CSS variables (colors, spacing, fonts) are defined and ready for later modules.
+- `client/index.html` contains the homepage: responsive navigation, hero, six category cards, three fictional sample episode cards, How It Works and footer.
+- `client/css/style.css` preserves Module 1 design variables and styles the homepage for desktop, tablet and mobile.
+- `client/js/main.js` controls the accessible mobile menu and current footer year.
+- Login and Sign Up links lead to an on-page note that these account features are planned for Module 7.
 
-## Incomplete (intentionally, belongs to later modules)
+## Incomplete / Limitations
 
-- Real homepage and navigation (Module 2)
-- Explore, search, category filter (Module 3)
-- Details and summary pages (Module 4)
-- Express backend and APIs (Module 5)
-- MySQL connection (Module 6). `DATABASE_SCHEMA.sql` is a draft and has not been run against a live MySQL server in this module.
-- Login, registration, favourites (Module 7)
-- Testing and final docs (Module 8)
+- Explore, search, category filtering, episode detail pages and full summaries are not implemented yet.
+- The displayed episodes are fictional sample content. No audio is processed and no AI summaries are generated.
+- Login, registration, backend APIs and database connection do not exist yet.
+- Git status/push could not be checked because Git is unavailable in the current command environment. No commit or push was made.
 
-## Files to Inspect First
+## Files Changed for Module 2
 
-1. `PROJECT_CONTEXT.md` - rules, stack, structure, database, API plan
-2. `PROGRESS.md` - status and next steps
-3. `client/css/style.css` - design tokens to reuse
-4. `client/index.html` - placeholder to be replaced in Module 2
-5. `DATABASE_SCHEMA.sql` - planned tables
+- `client/index.html`
+- `client/css/style.css`
+- `client/js/main.js`
+- `README.md`
+- `PROGRESS.md`
+- `HANDOVER.md`
 
-## How to Continue (Module 2)
+## Exact Next Module
 
-1. Read `PROJECT_CONTEXT.md` and `PROGRESS.md` completely.
-2. Work on Module 2 ONLY. Do not build later modules.
-3. Keep the stack: HTML, CSS, vanilla JS. No frameworks.
-4. Build the homepage and navigation following "Exact Next Steps" in `PROGRESS.md`.
-5. Reuse the CSS variables; extend `style.css` instead of rewriting it.
-6. Finish with: files list, test steps, Git commands, commit message "Created homepage and navigation", and updated `PROGRESS.md` and `HANDOVER.md`.
-7. Never claim a GitHub push worked until the user confirms.
+After the user tests and confirms Module 2, start **Module 3: Explore page, search and category filters**. Create the explore page and clearly labeled temporary JavaScript sample data; do not build backend functionality in that module.
+
+## Test Module 2
+
+Open `client/index.html` in a browser. Check the page at desktop and narrow/mobile widths. On mobile, open and close the menu, use Escape to close it, and follow a nav link. Confirm the Login and Sign Up links clearly say accounts are not available yet.

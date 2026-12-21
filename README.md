@@ -2,29 +2,40 @@
 
 **Listen Less. Learn More.**
 
-EchoDigest is a university semester project (Web Technology): a podcast summary website where users can explore podcasts, read short summaries (about 5 minutes), see key takeaways and save favourite episodes.
+EchoDigest is a university semester project: a podcast knowledge platform where users can explore topics and read short episode summaries and takeaways. The homepage's episode content is fictional sample material. The project does not process audio or generate AI summaries.
 
-> The summaries are hand-written sample content stored in MySQL. The site does not transcribe audio or generate real AI summaries.
+## Technology Stack
 
-## Tech Stack
-
-- Frontend: HTML5, CSS3, Vanilla JavaScript
-- Backend: Node.js, Express.js, REST APIs (Module 5)
-- Database: MySQL (Module 6)
-- Data exchange: JSON
-- Version control: Git and GitHub
+- Frontend: HTML5, CSS3 and Vanilla JavaScript
+- Planned backend: Node.js, Express.js and REST APIs
+- Planned database: MySQL
 
 ## Current Status
 
-Module 1 complete (project setup). See `PROGRESS.md` for details.
+Modules 1 and 2 are implemented. Module 2 adds a responsive homepage and navigation. See `PROGRESS.md` and `HANDOVER.md` for status and next steps.
 
-## How to Run (Module 1)
+## Run and Check the Homepage
 
-Open `client/index.html` in your browser. No installation is needed yet.
+1. Open `client/index.html` in a modern browser.
+2. Review the homepage at desktop and mobile widths.
+3. At mobile width, test the menu button, Escape key and navigation links.
+4. Check that Login and Sign Up explain that accounts are planned for Module 7.
 
-## Documentation
+No installation or backend server is needed for Modules 1-2.
 
-- `PROJECT_CONTEXT.md` - full project overview and rules
-- `PROGRESS.md` - what is done and what is next
-- `HANDOVER.md` - quick guide for continuing the work
-- `DATABASE_SCHEMA.sql` - planned MySQL tables and sample data
+## Git Commands
+
+After reviewing and testing the changes, run these from the project folder:
+
+```bash
+git add client/index.html client/css/style.css client/js/main.js README.md PROGRESS.md HANDOVER.md
+git commit -m "Created homepage and navigation"
+git push
+```
+
+## Project Documents
+
+- `PROJECT_CONTEXT.md` - project requirements and architecture
+- `PROGRESS.md` - module status
+- `HANDOVER.md` - current behavior, limitations and next module
+- `DATABASE_SCHEMA.sql` - planned MySQL schema (not connected yet)
