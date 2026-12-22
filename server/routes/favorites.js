@@ -14,7 +14,7 @@ router.use(requireLogin);
 
 router.get("/", async function (req, res) {
   const [episodes] = await pool.execute(
-    "SELECT e.episode_id AS id, f.favorite_id AS favoriteId, p.title AS show, e.title, " +
+    "SELECT e.episode_id AS id, f.favorite_id AS favoriteId, p.title AS `show`, e.title, " +
     "c.name AS category, c.slug AS style, p.description, e.duration_minutes AS duration, " +
     "COALESCE(s.read_time_minutes, 5) AS readTime " +
     "FROM favorites f JOIN episodes e ON e.episode_id = f.episode_id " +

@@ -34,19 +34,15 @@ Modules 1-8 have been implemented in the project. Modules 6-8 were completed tog
 ## Verified
 
 - JavaScript syntax check passed for all 10 source files using `node --check`.
-- Local server smoke check served the homepage with HTTP 200.
+- Local server served the homepage and `/api/health` reported the database connected.
+- Category listing, Technology filter, episode detail and takeaways endpoints returned expected results.
+- Registration, session lookup, favorite add/list/remove and relogin passed with a temporary account; the account was removed afterward.
 - npm dependency installation completed and reported no known vulnerabilities at installation time.
 - Responsive styles are present for homepage, Explore, detail, account and library screens.
 
-## Needs Local MySQL Setup
+## Local Setup
 
-The database health check returned HTTP 500 because no local MySQL password is configured (access for `root` without a password was denied). Database queries and end-to-end account/favorites flows remain unverified until the user configures MySQL. User should:
-
-1. Install/start MySQL Server.
-2. Run `DATABASE_SCHEMA.sql` once in MySQL Workbench.
-3. Copy `server/.env.example` to `server/.env`, then set DB credentials and a private `SESSION_SECRET`.
-4. Start the app from `server/` with `npm.cmd start`.
-5. Check `http://localhost:3000/api/health`, create an account, save an episode, and remove it from My Library.
+MySQL schema and local `.env` are configured. Start the app from `server/` with `npm.cmd start` and visit `http://localhost:3000/`.
 
 Do not commit or share `server/.env`. `express-session` uses its in-memory development store, so sessions clear when the server restarts; this is suitable for this class project demo, not production hosting.
 

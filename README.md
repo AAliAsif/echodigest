@@ -56,9 +56,10 @@ API responses use JSON. Prepared SQL statements are used for values supplied by 
 ## Checks Completed
 
 - `node --check` passed for all 10 JavaScript source files.
-- The local Express server served the homepage with HTTP 200.
+- Local Express server served the homepage and `/api/health` reported `database: connected`.
+- Category listing, category filter and episode detail endpoints returned expected sample records.
+- Registration, login, favorite add/list/remove were checked with a temporary account; the account was deleted afterward.
 - npm dependency installation completed and reported no known vulnerabilities at install time.
-- The database health check returned HTTP 500 because no local MySQL password was configured. End-to-end database and account checks require local MySQL and correct `.env` values.
 
 ## Git Commands
 

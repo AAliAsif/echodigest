@@ -36,7 +36,7 @@ router.get("/podcasts", async function (req, res) {
 
   const whereClause = conditions.length ? " WHERE " + conditions.join(" AND ") : "";
   const sql =
-    "SELECT e.episode_id AS id, p.title AS show, e.title, c.name AS category, c.slug AS style, " +
+    "SELECT e.episode_id AS id, p.title AS `show`, e.title, c.name AS category, c.slug AS style, " +
     "p.description, e.duration_minutes AS duration, COALESCE(s.read_time_minutes, 5) AS readTime " +
     "FROM episodes e JOIN podcasts p ON p.podcast_id = e.podcast_id " +
     "JOIN categories c ON c.category_id = p.category_id " +
@@ -52,7 +52,7 @@ router.get("/episodes/:id", async function (req, res) {
   }
 
   const [rows] = await pool.execute(
-    "SELECT e.episode_id AS id, p.title AS show, e.title, c.name AS category, c.slug AS style, " +
+    "SELECT e.episode_id AS id, p.title AS `show`, e.title, c.name AS category, c.slug AS style, " +
     "p.description, e.duration_minutes AS duration, s.summary_text AS summary, " +
     "COALESCE(s.read_time_minutes, 5) AS readTime " +
     "FROM episodes e JOIN podcasts p ON p.podcast_id = e.podcast_id " +
