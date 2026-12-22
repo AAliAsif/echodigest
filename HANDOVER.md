@@ -1,41 +1,55 @@
-# HANDOVER.md - End of Module 1
+# EchoDigest - Handover
 
 Date: 2026-12-21
 
 ## Completed
 
-Module 1: project setup and basic structure.
+Modules 1-8 have been implemented in the project. Modules 6-8 were completed together after the user requested all remaining modules at once.
 
-## Working
+## Current App Behavior
 
-- Folder structure matches `PROJECT_CONTEXT.md`.
-- `client/index.html` opens in a browser with the logo, name, tagline, styled card, and an "JavaScript is working" badge.
-- CSS variables (colors, spacing, fonts) are defined and ready for later modules.
+- Express serves the site from `http://localhost:3000/` and exposes REST APIs.
+- MySQL-backed API endpoints provide categories, search/filter results and episode detail/takeaways.
+- Users can register, log in, log out, save episodes, view their library and remove saved episodes.
+- Passwords are bcrypt hashes. Session cookies are HTTP-only and SameSite Lax.
+- Explore and episode detail pages use the API. Login, register and library pages use the authentication/favorites APIs.
+- `DATABASE_SCHEMA.sql` seeds six fictional podcast episode records and does not drop an existing database.
 
-## Incomplete (intentionally, belongs to later modules)
+## Files Added or Updated for Modules 6-8
 
-- Real homepage and navigation (Module 2)
-- Explore, search, category filter (Module 3)
-- Details and summary pages (Module 4)
-- Express backend and APIs (Module 5)
-- MySQL connection (Module 6). `DATABASE_SCHEMA.sql` is a draft and has not been run against a live MySQL server in this module.
-- Login, registration, favourites (Module 7)
-- Testing and final docs (Module 8)
+- `server/config/db.js` - MySQL connection pool
+- `server/.env.example` - local configuration template; actual `.env` is ignored
+- `server/routes/api.js` - MySQL category, episode list/search/filter and detail queries
+- `server/routes/auth.js` - register, login, logout and current-user routes
+- `server/routes/favorites.js` - protected favorites list/add/remove routes
+- `server/app.js`, `server/package.json`, `server/package-lock.json`
+- `client/explore.html`, `client/js/explore.js` - API powered Explore
+- `client/podcast.html`, `client/js/podcast.js` - API powered detail and save action
+- `client/login.html`, `client/register.html`, `client/library.html`
+- `client/js/auth.js`, `client/js/library.js`
+- `client/index.html`, `client/css/style.css`
+- `DATABASE_SCHEMA.sql`, `README.md`, `PROGRESS.md`, `HANDOVER.md`
+- Removed browser and server in-memory sample data modules after API/database migration.
 
-## Files to Inspect First
+## Verified
 
-1. `PROJECT_CONTEXT.md` - rules, stack, structure, database, API plan
-2. `PROGRESS.md` - status and next steps
-3. `client/css/style.css` - design tokens to reuse
-4. `client/index.html` - placeholder to be replaced in Module 2
-5. `DATABASE_SCHEMA.sql` - planned tables
+- JavaScript syntax check passed for all 10 source files using `node --check`.
+- Local server smoke check served the homepage with HTTP 200.
+- npm dependency installation completed and reported no known vulnerabilities at installation time.
+- Responsive styles are present for homepage, Explore, detail, account and library screens.
 
-## How to Continue (Module 2)
+## Needs Local MySQL Setup
 
-1. Read `PROJECT_CONTEXT.md` and `PROGRESS.md` completely.
-2. Work on Module 2 ONLY. Do not build later modules.
-3. Keep the stack: HTML, CSS, vanilla JS. No frameworks.
-4. Build the homepage and navigation following "Exact Next Steps" in `PROGRESS.md`.
-5. Reuse the CSS variables; extend `style.css` instead of rewriting it.
-6. Finish with: files list, test steps, Git commands, commit message "Created homepage and navigation", and updated `PROGRESS.md` and `HANDOVER.md`.
-7. Never claim a GitHub push worked until the user confirms.
+The database health check returned HTTP 500 because no local MySQL password is configured (access for `root` without a password was denied). Database queries and end-to-end account/favorites flows remain unverified until the user configures MySQL. User should:
+
+1. Install/start MySQL Server.
+2. Run `DATABASE_SCHEMA.sql` once in MySQL Workbench.
+3. Copy `server/.env.example` to `server/.env`, then set DB credentials and a private `SESSION_SECRET`.
+4. Start the app from `server/` with `npm.cmd start`.
+5. Check `http://localhost:3000/api/health`, create an account, save an episode, and remove it from My Library.
+
+Do not commit or share `server/.env`. `express-session` uses its in-memory development store, so sessions clear when the server restarts; this is suitable for this class project demo, not production hosting.
+
+## Current Next Step
+
+No new module remains. Complete the local MySQL setup above and review the site. Changes are not committed or pushed.

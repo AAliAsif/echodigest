@@ -83,7 +83,7 @@ Rule: keep this structure consistent. Use separate HTML, CSS and JS files. New p
 - **Fonts:** system font stack (no external downloads).
 - **Style:** modern, clean, card-based, responsive (desktop and mobile).
 
-## 6. Database Architecture (planned, built in Module 6)
+## 6. Database Architecture (implemented in Module 6)
 
 Full SQL in `DATABASE_SCHEMA.sql`. Database name: `echodigest`.
 
@@ -99,15 +99,16 @@ Full SQL in `DATABASE_SCHEMA.sql`. Database name: `echodigest`.
 
 Note: `takeaways` is a 7th table added beyond the six listed in the brief, to keep key points relational.
 
-## 7. Planned REST API (built in Module 5, finished in Modules 6-7)
+## 7. REST API (implemented across Modules 5-7)
 
 - `GET /api/categories`
 - `GET /api/podcasts` (supports `?search=` and `?category=`)
 - `GET /api/episodes/:id` (with summary and takeaways)
 - `POST /api/auth/register`, `POST /api/auth/login`
+- `POST /api/auth/logout`, `GET /api/auth/me`
 - `GET /api/favorites`, `POST /api/favorites`, `DELETE /api/favorites/:episodeId`
 
-All data is exchanged as JSON. This list is a plan and may be refined.
+All data is exchanged as JSON. Episode/category data comes from MySQL. Login uses an HTTP-only session cookie; sessions use the development MemoryStore and clear when the server restarts.
 
 ## 8. Development Rules
 
@@ -136,4 +137,4 @@ All data is exchanged as JSON. This list is a plan and may be refined.
 | 7 | Frontend-backend integration, authentication, favourites | Integrated frontend with backend |
 | 8 | Testing, responsive design, final documentation | Completed testing and documentation |
 
-Modules 2-4 use temporary JavaScript sample data (clearly marked) so pages work before the backend exists; Module 7 replaces it with real API calls.
+Modules 2-4 used temporary JavaScript sample data. Module 7 connects the Explore, episode details, account and library pages to the Express API. MySQL is configured through the ignored `server/.env` file.

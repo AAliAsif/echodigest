@@ -1,19 +1,54 @@
 // ==========================================================
 // EchoDigest - main.js
-// Module 1: only a small check that JavaScript is loading.
-// Later modules add navigation, explore, details, API calls.
+// Module 2: responsive navigation and footer year.
 // ==========================================================
 
 // Wait until the whole HTML page is loaded before touching it
 document.addEventListener("DOMContentLoaded", function () {
-  const statusBox = document.getElementById("js-status");
+  // Accessible mobile navigation and footer date.
+  const menuButton = document.querySelector(".menu-toggle");
+  const navigation = document.getElementById("main-nav");
+  const year = document.getElementById("current-year");
 
-  // This element exists only on the temporary setup page,
-  // so we check that it is really there first.
-  if (statusBox) {
-    statusBox.textContent = "JavaScript is working";
-    statusBox.className = "status status-ok";
+  if (year) {
+    year.textContent = new Date().getFullYear();
   }
 
-  console.log("EchoDigest: main.js loaded (Module 1)");
+  // The script can be shared with later pages that omit a menu.
+  if (!menuButton || !navigation) {
+    return;
+  }
+
+  document.documentElement.classList.add("js-enabled");
+
+  function setMenu(open) {
+    navigation.classList.toggle("is-open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+  }
+
+  menuButton.addEventListener("click", function () {
+    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+    setMenu(!isOpen);
+  });
+
+  navigation.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      setMenu(false);
+    });
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      menuButton.focus();
+    }
+  });
+
+  const desktop = window.matchMedia("(min-width: 761px)");
+  desktop.addEventListener("change", function () {
+    if (desktop.matches) {
+      setMenu(false);
+    }
+  });
 });
