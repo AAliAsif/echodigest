@@ -8,7 +8,7 @@
 - **Tagline:** Listen Less. Learn More.
 - **Type:** University semester project (Web Technology course). NOT a commercial app.
 - **Purpose:** Help students and busy people learn from podcasts without listening to full episodes. Users explore podcasts, browse categories, read ~5-minute summaries, view key takeaways, and save favourites.
-- **Important honesty rule:** Summaries are hand-written sample data stored in MySQL. Never claim the site transcribes audio or generates real AI summaries.
+- **Summary behavior:** Episode pages read saved summaries and takeaways from PostgreSQL. The separate Summarize page accepts uploaded audio, a direct public audio URL, or a public YouTube video URL and calls Gemini server-side; generated results are displayed but not saved to PostgreSQL.
 - **Originality rule:** Do not copy the branding, logo, text or interface of Podly or any other platform.
 
 ## 2. Technology Stack (strict)
@@ -17,7 +17,7 @@
 |---|---|
 | Frontend | HTML5, CSS3, Vanilla JavaScript |
 | Backend | Node.js, Express.js, REST APIs |
-| Database | MySQL with SQL queries |
+| Database | PostgreSQL with SQL queries |
 | Data exchange | JSON |
 | Version control | Git and GitHub |
 
@@ -108,7 +108,7 @@ Note: `takeaways` is a 7th table added beyond the six listed in the brief, to ke
 - `POST /api/auth/logout`, `GET /api/auth/me`
 - `GET /api/favorites`, `POST /api/favorites`, `DELETE /api/favorites/:episodeId`
 
-All data is exchanged as JSON. Episode/category data comes from MySQL. Login uses an HTTP-only session cookie; sessions use the development MemoryStore and clear when the server restarts.
+All data is exchanged as JSON. Episode/category data comes from PostgreSQL. Login uses an HTTP-only session cookie; sessions use the development MemoryStore and clear when the server restarts. The current PostgreSQL instance was inspected read-only: it has seven public tables and existing data. Do not recreate it or run destructive SQL.
 
 ## 8. Development Rules
 
@@ -133,8 +133,8 @@ All data is exchanged as JSON. Episode/category data comes from MySQL. Login use
 | 3 | Explore podcasts and category functionality | Added podcast exploration functionality |
 | 4 | Podcast details and summary pages | Implemented podcast summary pages |
 | 5 | Node.js, Express.js backend and REST APIs | Created Express backend APIs |
-| 6 | MySQL database design and connection | Connected MySQL database |
+| 6 | PostgreSQL database design and connection | PostgreSQL schema and connection |
 | 7 | Frontend-backend integration, authentication, favourites | Integrated frontend with backend |
 | 8 | Testing, responsive design, final documentation | Completed testing and documentation |
 
-Modules 2-4 used temporary JavaScript sample data. Module 7 connects the Explore, episode details, account and library pages to the Express API. MySQL is configured through the ignored `server/.env` file.
+The current app uses PostgreSQL through the `pg` pool configured in `server/config/db.js` and credentials in the ignored `server/.env`. The homepage, Explore and episode detail pages load catalogue content through APIs; authentication and favorites also use APIs. There is no admin role, admin dashboard or content CRUD API yet. The currently configured database is PostgreSQL 19, database `echodigest`; preserve it and its records.

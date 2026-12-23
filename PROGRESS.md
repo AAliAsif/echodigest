@@ -1,11 +1,12 @@
 # EchoDigest - Progress
 
-Last updated: 2026-12-21
+Last updated: 2026-12-24
 
 ## Status
 
 - **Completed modules:** Modules 1-5.
-- **Modules 6-8:** Implemented and checked against the configured local MySQL database.
+- **Database:** Existing PostgreSQL 19 database `echodigest` is connected and contains seven tables and existing rows. Preserve its data; no recreation is needed.
+- **Latest module:** Homepage categories, featured episodes and summary preview now load from PostgreSQL-backed APIs. No database changes were made.
 - **GitHub push:** Not verified. No commit or push was made.
 
 ## Module Checklist
@@ -17,15 +18,23 @@ Last updated: 2026-12-21
 | 3. Explore podcasts and categories | Complete |
 | 4. Podcast details and summaries | Complete |
 | 5. Express backend and REST APIs | Complete |
-| 6. MySQL design and connection | Implemented and connected locally |
-| 7. Frontend integration, authentication, favourites | Implemented and flow checked locally |
-| 8. Testing, responsive design, final docs | Syntax, API and account/favorite checks completed |
+| 6. PostgreSQL design and connection | Connected and inspected read-only on 2026-12-24 |
+| 7. Frontend integration, authentication, favourites | Implemented; current live flows not rerun during this inspection |
+| 8. Testing, responsive design, final docs | Historical checks documented; current status needs updated end-to-end testing |
+
+## Homepage API Integration - 2026-12-24
+
+- Replaced fixed homepage category tiles and episode cards with content fetched from `GET /api/categories` and `GET /api/podcasts`.
+- The featured episode preview loads its summary and takeaways from `GET /api/episodes/:id`.
+- Added loading, empty and retryable error states. Category cards link to Explore with the selected database category.
+- Preserved the existing mobile navigation behavior in `client/js/main.js`.
+- Verified JavaScript syntax and live read-only requests to health, categories, episodes, episode details and homepage HTML. The connected database returned 6 categories, 6 episodes and a saved summary. No database writes or schema changes were made.
 
 ## Modules 6-8 - Completed Work
 
-- Added a MySQL connection pool configured through `server/.env` and a tracked `.env.example` template.
-- Made schema initialization safer by replacing the database drop with `CREATE DATABASE IF NOT EXISTS`.
-- Replaced in-memory API records with parameterized MySQL queries for categories, episode search/filter and episode detail/takeaways.
+- Added a PostgreSQL connection pool configured through `server/.env` and a tracked `.env.example` template.
+- The PostgreSQL starter schema uses `CREATE TABLE IF NOT EXISTS` and does not drop existing tables. PostgreSQL does not support `CREATE DATABASE IF NOT EXISTS`; create a database manually only for a new installation.
+- Replaced in-memory API records with parameterized PostgreSQL queries for categories, episode search/filter and episode detail/takeaways.
 - Added registration, login, logout and current-account endpoints. Passwords are hashed with bcrypt and sessions use an HTTP-only cookie.
 - Added protected favorite list/add/remove endpoints and frontend account, library and save/remove flows.
 - Connected Explore and episode pages to the Express API and added loading/error states.
@@ -35,4 +44,21 @@ Last updated: 2026-12-21
 
 ## Local Run
 
-The local MySQL connection and account/favorite API flows are confirmed. In PowerShell from `server/`, run `npm.cmd start`, then open `http://localhost:3000/`. The local `.env` remains ignored by Git and must stay private.
+PostgreSQL is already configured and connected. Do not recreate the `echodigest` database or rerun setup as a destructive reset. In PowerShell from `server/`, run `npm.cmd start`, then open `http://localhost:3000/`. The local `.env` remains ignored by Git and must stay private.
+
+## Podcast Audio Summarizer
+
+- Added a separate /summarize.html page for audio upload and direct HTTPS audio links.
+- Added Gemini server-side summary requests at /api/summarize/upload and /api/summarize/link using GEMINI_API_KEY from server/.env.
+- Supports MP3, M4A, WAV, OGG, WebM, AAC, and FLAC up to 20 MB. Generated summaries appear on screen and are not written to the fictional sample episode database.
+- Direct audio file links and public YouTube URLs are supported; Spotify page links need an audio file.
+- JavaScript syntax checks passed for the updated server and new client files. A live Gemini request was not re-run after the database migration.
+
+
+## PostgreSQL Migration
+
+- Replaced the MySQL driver with pg and converted server routes to PostgreSQL parameters and result handling.
+- Rewrote DATABASE_SCHEMA.sql for PostgreSQL with safe sample inserts.
+- Updated `.env.example` to PostgreSQL defaults. On 2026-12-24, read-only inspection confirmed PostgreSQL 19, database `echodigest`, and the seven expected public tables. No schema or data was changed.
+- Added public YouTube URL support and limited retries for transient Gemini overload responses.
+

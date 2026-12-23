@@ -184,6 +184,11 @@ button { font: inherit; cursor: pointer; }
 .digest-panel li { display: flex; gap: 9px; font-size: .87rem; }
 .digest-panel li::before { content: "✓"; color: #147e78; font-weight: 800; }
 .demo-caption { color: var(--color-muted); font-size: .72rem; padding: 10px 4px 0; }
+.digest-panel > p { color: var(--color-muted); font-size: .84rem; margin-top: 10px; }
+.home-load-error, .home-loading { color: var(--color-muted); padding: 14px; }
+.home-loading { grid-column: 1 / -1; }
+.home-load-error { color: #8c3f32; }
+.home-load-error button { margin-top: 6px; }
 
 /* ---------- 7. Sections and category cards ---------- */
 .section { padding: 65px 0; }
@@ -192,6 +197,11 @@ button { font: inherit; cursor: pointer; }
 .section-heading p, .how p { color: var(--color-muted); font-size: .94rem; max-width: 465px; }
 .category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
 .category-card { display: flex; align-items: flex-start; gap: 14px; padding: 22px; border: 1px solid var(--color-border); border-radius: var(--radius); background: white; }
+.category-card[href] { color: inherit; transition: transform .18s ease, box-shadow .18s ease; }
+.category-card[href]:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.category-card:nth-child(3n + 1) .category-icon { color: #9c4c16; background: #fff1e5; }
+.category-card:nth-child(3n + 2) .category-icon { color: #3b538a; background: #e8edfa; }
+.category-card:nth-child(3n) .category-icon { color: #116e68; background: #e1f5ef; }
 .category-icon { width: 43px; height: 43px; flex: 0 0 43px; display: grid; place-items: center; border-radius: 11px; font-size: 1.35rem; font-weight: 750; }
 .orange { color: #9c4c16; background: #fff1e5; }
 .blue { color: #3b538a; background: #e8edfa; }
@@ -210,6 +220,7 @@ button { font: inherit; cursor: pointer; }
 .cover-business { background: #125c60; }
 .cover-tech { background: #263b74; }
 .cover-career { background: #954d30; }
+.cover-default { background: linear-gradient(135deg, #125c60, #263b74); }
 .cover-technology { background: #263b74; }
 .cover-fitness { background: #416c59; }
 .cover-personal-development { background: #74528c; }

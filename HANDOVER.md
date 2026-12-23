@@ -1,6 +1,14 @@
 # EchoDigest - Handover
 
-Date: 2026-12-21
+Date: 2026-12-24
+
+## Latest Module: Dynamic Homepage
+
+- Homepage categories use `GET /api/categories`; each links to Explore with that database category selected.
+- Featured cards use `GET /api/podcasts`; the hero preview loads the first episode's saved summary and takeaways from `GET /api/episodes/:id`.
+- Loading, empty and retryable error states are present. Existing responsive navigation remains in `client/js/main.js`.
+- Verified JavaScript syntax and live read-only API/page requests against PostgreSQL 19. Six categories, six episodes and a saved featured summary were returned. No database writes or schema changes were made.
+- Current project files are not committed or pushed.
 
 ## Completed
 
@@ -9,7 +17,7 @@ Modules 1-8 have been implemented in the project. Modules 6-8 were completed tog
 ## Current App Behavior
 
 - Express serves the site from `http://localhost:3000/` and exposes REST APIs.
-- MySQL-backed API endpoints provide categories, search/filter results and episode detail/takeaways.
+- PostgreSQL-backed API endpoints provide categories, search/filter results and episode detail/takeaways.
 - Users can register, log in, log out, save episodes, view their library and remove saved episodes.
 - Passwords are bcrypt hashes. Session cookies are HTTP-only and SameSite Lax.
 - Explore and episode detail pages use the API. Login, register and library pages use the authentication/favorites APIs.
@@ -17,9 +25,9 @@ Modules 1-8 have been implemented in the project. Modules 6-8 were completed tog
 
 ## Files Added or Updated for Modules 6-8
 
-- `server/config/db.js` - MySQL connection pool
+- `server/config/db.js` - PostgreSQL connection pool
 - `server/.env.example` - local configuration template; actual `.env` is ignored
-- `server/routes/api.js` - MySQL category, episode list/search/filter and detail queries
+- `server/routes/api.js` - PostgreSQL category, episode list/search/filter and detail queries
 - `server/routes/auth.js` - register, login, logout and current-user routes
 - `server/routes/favorites.js` - protected favorites list/add/remove routes
 - `server/app.js`, `server/package.json`, `server/package-lock.json`
@@ -42,10 +50,26 @@ Modules 1-8 have been implemented in the project. Modules 6-8 were completed tog
 
 ## Local Setup
 
-MySQL schema and local `.env` are configured. Start the app from `server/` with `npm.cmd start` and visit `http://localhost:3000/`.
+PostgreSQL 19 is installed and the existing `echodigest` database is connected. A read-only inspection on 2026-12-24 found seven public tables: users, categories, podcasts, episodes, summaries, takeaways and favorites. Existing records were preserved. Start the app from `server/` with `npm.cmd start` and visit `http://localhost:3000/`. Do not recreate this database.
 
 Do not commit or share `server/.env`. `express-session` uses its in-memory development store, so sessions clear when the server restarts; this is suitable for this class project demo, not production hosting.
 
 ## Current Next Step
 
-No new module remains. Complete the local MySQL setup above and review the site. Changes are not committed or pushed.
+Keep PostgreSQL for the whole project. The current database and `pg` connection are working. No database changes were made during the 2026-12-24 inspection. Next work should preserve current rows and use a reviewed, additive PostgreSQL migration if the schema needs new columns or roles. Changes are not committed or pushed.
+
+## Added Podcast Summarizer
+
+- Open http://localhost:3000/summarize.html to upload supported audio or paste a direct HTTPS audio-file URL.
+- Set GEMINI_API_KEY in server/.env; server/.env.example includes the setting name. Restart the server after adding a key.
+- Maximum size is 20 MB. YouTube links are supported. Spotify page links are not direct audio URLs. Summaries are returned on screen and are not saved to PostgreSQL.
+- Live Gemini summarization was not re-tested after the PostgreSQL migration.
+
+
+## PostgreSQL Setup
+
+- The server uses the pg driver and PostgreSQL $1 query parameters.
+- The existing database is `echodigest`; retain it and its rows. Configure credentials in `server/.env` (normally PostgreSQL port 5432). For a new, empty database only, run `psql -U postgres -d echodigest -f DATABASE_SCHEMA.sql` from the project root to create starter tables and sample rows.
+- EchoDigest uses PostgreSQL only. The SQL file is a starter schema, not a migration for altering existing tables.
+- Current PostgreSQL connection verified from the app health endpoint and direct read-only `pg` inspection. No database recreation or writes were performed.
+

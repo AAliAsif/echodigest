@@ -2,78 +2,68 @@
 
 **Listen Less. Learn More.**
 
-EchoDigest is a university semester project: a podcast knowledge platform where users can explore topics, read short summaries and save episodes. Podcast and summary data is fictional sample content, manually written for this project. The site does not process audio or generate AI summaries.
+EchoDigest is a university semester project: a podcast knowledge platform where users can explore topics, read summaries and save episodes. Existing catalogue content is fictional sample data. The Summarize page accepts user audio uploads, direct public audio-file links, and public YouTube video URLs, then asks Gemini to create an on-screen summary.
 
 ## Technology Stack
 
 - Frontend: HTML5, CSS3 and Vanilla JavaScript
 - Backend: Node.js and Express.js REST APIs
-- Database: MySQL
+- Database: PostgreSQL with parameterized SQL (`pg`)
+- AI summarization: Gemini API, called by the server
 
-## Run the Project Locally
+## Run Locally
 
-1. Install Node.js 18 or newer and MySQL Server.
-2. In MySQL Workbench, open and run `DATABASE_SCHEMA.sql` once. It creates and seeds the `echodigest` database.
-3. In PowerShell, go to the `server` folder and install the packages:
+1. Install Node.js 18+ and PostgreSQL.
+2. Use the existing PostgreSQL database named `echodigest` if it is already set up. Do not drop or recreate it. For a brand-new local installation only, create it once in pgAdmin or with `createdb -U postgres echodigest`.
+3. From PowerShell, install server packages and make your local configuration file:
 
 ```powershell
+cd server
 npm.cmd install
 Copy-Item .env.example .env
 ```
 
-4. Edit `server/.env` with your local MySQL user and password. Set a private, long `SESSION_SECRET`. Do not commit `.env` or share its values.
-5. Start the application from the `server` folder:
+4. Set `DB_HOST`, `DB_PORT` (usually `5432`), `DB_USER`, `DB_PASSWORD`, and `DB_NAME` in `server/.env`. Add a Gemini API key as `GEMINI_API_KEY`. Set a private, long `SESSION_SECRET`; never commit or share `.env`.
+5. The current database is already initialized. Do not rerun the schema against it as a setup shortcut. For a new, empty `echodigest` database only, initialize the tables and fictional seed records from the project folder:
+
+```powershell
+psql -U postgres -d echodigest -f DATABASE_SCHEMA.sql
+```
+
+This SQL uses PostgreSQL syntax and `CREATE TABLE IF NOT EXISTS`; it does not drop tables. It is a starter schema and is not a replacement for future versioned migrations.
+
+6. Start the server:
 
 ```powershell
 npm.cmd start
 ```
 
-6. Open `http://localhost:3000/`. Pages and API use the same server origin.
+7. Open `http://localhost:3000/`. The summarizer is at `http://localhost:3000/summarize.html`.
 
-## Main Pages
+## Podcast Summarizer
+
+Upload MP3, M4A, WAV, OGG, WebM, AAC, or FLAC audio up to 20 MB, paste a direct HTTPS audio-file URL, or use a public YouTube video URL. Spotify page links are not direct audio links; upload the audio or provide a downloadable audio URL. Gemini summaries are shown on screen and are not added to the fictional episode catalogue.
+
+## Main Pages and API
 
 - `/` - homepage
 - `/explore.html` - search and category filters
-- `/login.html` and `/register.html` - account forms
-- `/library.html` - saved episodes (requires login)
+- `/summarize.html` - upload/link audio and create a summary
+- `/login.html`, `/register.html`, `/library.html` - accounts and saved episodes
+- `GET /api/health` - PostgreSQL connection health
+- `GET /api/categories`, `GET /api/podcasts`, `GET /api/episodes/:id`
+- `POST /api/summarize/upload`, `POST /api/summarize/link`
+- `GET /api/auth/me`, `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`
+- `GET /api/favorites`, `POST /api/favorites`, `DELETE /api/favorites/:episodeId`
 
-## REST API
-
-- `GET /api/health` - checks the MySQL connection
-- `GET /api/categories`
-- `GET /api/podcasts?search=interview&category=Career`
-- `GET /api/episodes/1`
-- `GET /api/auth/me`
-- `POST /api/auth/register` with `fullName`, `email`, `password`
-- `POST /api/auth/login` with `email`, `password`
-- `POST /api/auth/logout`
-- `GET /api/favorites` (login required)
-- `POST /api/favorites` with `episodeId` (login required)
-- `DELETE /api/favorites/1` (login required)
-
-API responses use JSON. Prepared SQL statements are used for values supplied by users. Passwords are hashed before storage. Authentication uses an HTTP-only session cookie.
-
-## Checks Completed
-
-- `node --check` passed for all 10 JavaScript source files.
-- Local Express server served the homepage and `/api/health` reported `database: connected`.
-- Category listing, category filter and episode detail endpoints returned expected sample records.
-- Registration, login, favorite add/list/remove were checked with a temporary account; the account was deleted afterward.
-- npm dependency installation completed and reported no known vulnerabilities at install time.
+All user-provided SQL values use PostgreSQL parameters (`$1`, `$2`, etc.) through the Node.js `pg` package. Passwords are bcrypt hashes and authentication uses an HTTP-only session cookie. The live database currently contains seven tables: users, categories, podcasts, episodes, summaries, takeaways and favorites. Homepage categories, featured episodes, the featured summary and takeaways load through the existing Express APIs. There is currently no admin dashboard or admin CRUD API. Gemini-created summaries are returned to the browser and are not saved to PostgreSQL.
 
 ## Git Commands
 
-After configuring MySQL and reviewing the app, run from the project folder:
+After reviewing the app, run from the project folder:
 
-```bash
-git add client server DATABASE_SCHEMA.sql README.md PROGRESS.md HANDOVER.md
-git commit -m "Completed EchoDigest full stack modules"
+```powershell
+git add client server DATABASE_SCHEMA.sql README.md PROGRESS.md HANDOVER.md PROJECT_CONTEXT.md
+git commit -m "Use PostgreSQL and add podcast summarizer"
 git push
 ```
-
-## Project Documents
-
-- `PROJECT_CONTEXT.md` - project requirements and architecture
-- `PROGRESS.md` - module status
-- `HANDOVER.md` - current behavior and any remaining local setup
-- `DATABASE_SCHEMA.sql` - MySQL tables and fictional seed data
