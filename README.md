@@ -32,6 +32,18 @@ psql -U postgres -d echodigest -f DATABASE_SCHEMA.sql
 
 This SQL uses PostgreSQL syntax and `CREATE TABLE IF NOT EXISTS`; it does not drop tables. It is a starter schema and is not a replacement for future versioned migrations.
 
+For an existing database created before the admin fields were added, apply the additive migration from `server/` (safe to rerun; it preserves existing rows):
+
+```powershell
+psql -U postgres -d echodigest -f migrations/001_admin_content_fields.sql
+```
+
+After registering the account that should manage content, promote that specific account in pgAdmin's Query Tool or `psql` by replacing the email below:
+
+```sql
+UPDATE users SET role = 'admin' WHERE email = 'your_registered_email@example.com';
+```
+
 6. Start the server:
 
 ```powershell
@@ -55,8 +67,9 @@ Upload MP3, M4A, WAV, OGG, WebM, AAC, or FLAC audio up to 20 MB, paste a direct 
 - `POST /api/summarize/upload`, `POST /api/summarize/link`
 - `GET /api/auth/me`, `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`
 - `GET /api/favorites`, `POST /api/favorites`, `DELETE /api/favorites/:episodeId`
+- Admin-only content APIs under `/api/admin` manage categories, podcasts, episodes, summaries and takeaways. They require a logged-in database user with `role = 'admin'`.
 
-All user-provided SQL values use PostgreSQL parameters (`$1`, `$2`, etc.) through the Node.js `pg` package. Passwords are bcrypt hashes and authentication uses an HTTP-only session cookie. The live database currently contains seven tables: users, categories, podcasts, episodes, summaries, takeaways and favorites. Homepage categories, featured episodes, the featured summary and takeaways load through the existing Express APIs. There is currently no admin dashboard or admin CRUD API. Gemini-created summaries are returned to the browser and are not saved to PostgreSQL.
+All user-provided SQL values use PostgreSQL parameters (`$1`, `$2`, etc.) through the Node.js `pg` package. Passwords are bcrypt hashes and authentication uses an HTTP-only session cookie. The live database currently contains seven tables: users, categories, podcasts, episodes, summaries, takeaways and favorites. Homepage categories, featured episodes, the featured summary and takeaways load through Express APIs. Admin-only content APIs are implemented; the admin dashboard UI is the next module. Gemini-created summaries are returned to the browser and are not saved to PostgreSQL.
 
 ## Git Commands
 

@@ -2,7 +2,15 @@
 
 Date: 2026-12-24
 
-## Latest Module: Dynamic Homepage
+## Latest Module: Admin Roles and Content APIs
+
+- Added and applied the additive `server/migrations/001_admin_content_fields.sql` migration for roles, publication flags and podcast cover URLs.
+- Added `/api/admin` routes protected by login and `role = 'admin'`. They support category/podcast/episode CRUD, summaries and takeaways.
+- Public APIs exclude unpublished catalogue records. Delete routes prevent removal of records that still have dependent episodes or user favorites.
+- Verified anonymous access (401), normal-user rejection (403), temporary admin CRUD and public visibility changes. Temporary test records were removed. Original row counts remain unchanged.
+- The admin dashboard page is not built yet. To grant admin access to a chosen account, register it and run the documented `UPDATE users SET role = 'admin' ...` statement.
+
+## Previous Module: Dynamic Homepage
 
 - Homepage categories use `GET /api/categories`; each links to Explore with that database category selected.
 - Featured cards use `GET /api/podcasts`; the hero preview loads the first episode's saved summary and takeaways from `GET /api/episodes/:id`.
@@ -56,7 +64,7 @@ Do not commit or share `server/.env`. `express-session` uses its in-memory devel
 
 ## Current Next Step
 
-Keep PostgreSQL for the whole project. The current database and `pg` connection are working. No database changes were made during the 2026-12-24 inspection. Next work should preserve current rows and use a reviewed, additive PostgreSQL migration if the schema needs new columns or roles. Changes are not committed or pushed.
+Keep PostgreSQL for the whole project. The existing database and `pg` connection are working. The admin dashboard UI is the next module. Changes are not committed or pushed.
 
 ## Added Podcast Summarizer
 

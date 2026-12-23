@@ -89,10 +89,10 @@ Full SQL in `DATABASE_SCHEMA.sql`. Database name: `echodigest`.
 
 | Table | Purpose | Key relationships |
 |---|---|---|
-| users | Registered users (hashed passwords) | - |
-| categories | The 6 categories | - |
-| podcasts | Podcast shows | category_id -> categories |
-| episodes | Episodes of a show | podcast_id -> podcasts |
+| users | Registered users (hashed passwords, `user` or `admin` role) | - |
+| categories | Categories with publication state | - |
+| podcasts | Podcast shows, optional cover URL and publication state | category_id -> categories |
+| episodes | Episodes with publication state | podcast_id -> podcasts |
 | summaries | One summary per episode | episode_id -> episodes (1-to-1, UNIQUE) |
 | takeaways | Key points per episode | episode_id -> episodes (1-to-many) |
 | favorites | Saved episodes | user_id -> users, episode_id -> episodes, UNIQUE(user_id, episode_id) |
@@ -107,6 +107,7 @@ Note: `takeaways` is a 7th table added beyond the six listed in the brief, to ke
 - `POST /api/auth/register`, `POST /api/auth/login`
 - `POST /api/auth/logout`, `GET /api/auth/me`
 - `GET /api/favorites`, `POST /api/favorites`, `DELETE /api/favorites/:episodeId`
+- Admin-only category, podcast and episode CRUD under `/api/admin`, plus summary upsert/delete and takeaway replacement APIs.
 
 All data is exchanged as JSON. Episode/category data comes from PostgreSQL. Login uses an HTTP-only session cookie; sessions use the development MemoryStore and clear when the server restarts. The current PostgreSQL instance was inspected read-only: it has seven public tables and existing data. Do not recreate it or run destructive SQL.
 
@@ -137,4 +138,4 @@ All data is exchanged as JSON. Episode/category data comes from PostgreSQL. Logi
 | 7 | Frontend-backend integration, authentication, favourites | Integrated frontend with backend |
 | 8 | Testing, responsive design, final documentation | Completed testing and documentation |
 
-The current app uses PostgreSQL through the `pg` pool configured in `server/config/db.js` and credentials in the ignored `server/.env`. The homepage, Explore and episode detail pages load catalogue content through APIs; authentication and favorites also use APIs. There is no admin role, admin dashboard or content CRUD API yet. The currently configured database is PostgreSQL 19, database `echodigest`; preserve it and its records.
+The current app uses PostgreSQL through the `pg` pool configured in `server/config/db.js` and credentials in the ignored `server/.env`. The homepage, Explore and episode detail pages load catalogue content through APIs; authentication and favorites also use APIs. Admin roles and protected content APIs are implemented; the admin dashboard UI is not built yet. The currently configured database is PostgreSQL 19, database `echodigest`; preserve it and its records. Migration `server/migrations/001_admin_content_fields.sql` adds role, publication and cover URL fields without deleting existing data.

@@ -6,7 +6,8 @@ Last updated: 2026-12-24
 
 - **Completed modules:** Modules 1-5.
 - **Database:** Existing PostgreSQL 19 database `echodigest` is connected and contains seven tables and existing rows. Preserve its data; no recreation is needed.
-- **Latest module:** Homepage categories, featured episodes and summary preview now load from PostgreSQL-backed APIs. No database changes were made.
+- **Previous module:** Homepage categories, featured episodes and summary preview now load from PostgreSQL-backed APIs.
+- **Latest module:** PostgreSQL admin roles and protected content APIs are implemented; the additive migration is applied. The admin page UI is not built yet.
 - **GitHub push:** Not verified. No commit or push was made.
 
 ## Module Checklist
@@ -29,6 +30,15 @@ Last updated: 2026-12-24
 - Added loading, empty and retryable error states. Category cards link to Explore with the selected database category.
 - Preserved the existing mobile navigation behavior in `client/js/main.js`.
 - Verified JavaScript syntax and live read-only requests to health, categories, episodes, episode details and homepage HTML. The connected database returned 6 categories, 6 episodes and a saved summary. No database writes or schema changes were made.
+
+## Admin Roles and Content APIs - 2026-12-24
+
+- Added and applied `server/migrations/001_admin_content_fields.sql`; it adds a checked user role, publication flags and a podcast cover URL without dropping tables or rows.
+- Added authenticated admin-only APIs for category, podcast and episode CRUD, summary upsert/delete, and replacing episode takeaways.
+- Public catalogue APIs now hide unpublished categories, podcasts and episodes. Deletion endpoints reject records that still have dependent content or saved favorites.
+- Verified anonymous admin access returns 401, a normal account returns 403, and a temporary promoted admin can create/read/update/publish/delete temporary content through the APIs. Temporary test account/content was cleaned up.
+- Confirmed existing row counts remain categories 6, podcasts 6, episodes 6, summaries 6, takeaways 12, users 1 and favorites 2. JavaScript syntax checks passed.
+- The dashboard UI and selecting/promoting the real administrator account remain for the next module.
 
 ## Modules 6-8 - Completed Work
 
