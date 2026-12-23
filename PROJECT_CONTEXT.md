@@ -8,7 +8,7 @@
 - **Tagline:** Listen Less. Learn More.
 - **Type:** University semester project (Web Technology course). NOT a commercial app.
 - **Purpose:** Help students and busy people learn from podcasts without listening to full episodes. Users explore podcasts, browse categories, read ~5-minute summaries, view key takeaways, and save favourites.
-- **Summary behavior:** Episode pages read saved summaries and takeaways from PostgreSQL. The separate Summarize page accepts uploaded audio, a direct public audio URL, or a public YouTube video URL and calls Gemini server-side; generated results are displayed but not saved to PostgreSQL.
+- **Summary behavior:** Episode pages read editor-managed summaries and takeaways from PostgreSQL. The separate Summarize page accepts uploaded audio, a direct public audio URL, or a public YouTube video URL and calls Gemini server-side; generated results are displayed but not automatically saved to PostgreSQL.
 - **Originality rule:** Do not copy the branding, logo, text or interface of Podly or any other platform.
 
 ## 2. Technology Stack (strict)
@@ -109,7 +109,7 @@ Note: `takeaways` is a 7th table added beyond the six listed in the brief, to ke
 - `GET /api/favorites`, `POST /api/favorites`, `DELETE /api/favorites/:episodeId`
 - Admin-only category, podcast and episode CRUD under `/api/admin`, plus summary upsert/delete and takeaway replacement APIs.
 
-All data is exchanged as JSON. Episode/category data comes from PostgreSQL. Login uses an HTTP-only session cookie; sessions use the development MemoryStore and clear when the server restarts. The current PostgreSQL instance was inspected read-only: it has seven public tables and existing data. Do not recreate it or run destructive SQL.
+All data is exchanged as JSON. Episode/category data comes from PostgreSQL. Login uses an HTTP-only session cookie; sessions use the development MemoryStore and clear when the server restarts. The current PostgreSQL instance has eight application tables, including personal generated-summary storage, and existing data. Do not recreate it or run destructive SQL.
 
 ## 8. Development Rules
 
@@ -138,4 +138,4 @@ All data is exchanged as JSON. Episode/category data comes from PostgreSQL. Logi
 | 7 | Frontend-backend integration, authentication, favourites | Integrated frontend with backend |
 | 8 | Testing, responsive design, final documentation | Completed testing and documentation |
 
-The current app uses PostgreSQL through the `pg` pool configured in `server/config/db.js` and credentials in the ignored `server/.env`. The homepage, Explore and episode detail pages load catalogue content through APIs; authentication and favorites also use APIs. Admin roles and protected content APIs are implemented; the admin dashboard UI is not built yet. The currently configured database is PostgreSQL 19, database `echodigest`; preserve it and its records. Migration `server/migrations/001_admin_content_fields.sql` adds role, publication and cover URL fields without deleting existing data.
+The current app uses PostgreSQL through the `pg` pool configured in `server/config/db.js` and credentials in the ignored `server/.env`. The homepage, Explore and episode detail pages load catalogue content through APIs; authentication and favorites also use APIs. The admin dashboard at `client/admin.html` uses protected APIs to manage categories, podcasts, episodes, summaries and takeaways. The summarizer can save generated text to a per-user `saved_summaries` table and the Library lists/removes those records. The currently configured database is PostgreSQL 19, database `echodigest`; preserve it and its records. Migration `server/migrations/001_admin_content_fields.sql` adds role, publication and cover URL fields; `server/migrations/002_saved_generated_summaries.sql` adds personal generated-summary storage without deleting existing data.

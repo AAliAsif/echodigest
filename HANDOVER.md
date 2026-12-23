@@ -2,13 +2,23 @@
 
 Date: 2026-12-24
 
-## Latest Module: Admin Roles and Content APIs
+## Latest Module: Admin Dashboard
+
+- Added `client/admin.html` and `client/js/admin.js`, with forms for categories, podcasts, episodes, summaries and takeaways.
+- The interface calls the protected `/api/admin` endpoints; edit/delete, publish controls, cover image URL, logout and admin-only navigation are wired up.
+- Updated login's safe redirect list to allow `admin.html` after an admin signs in.
+- No account was promoted automatically. Grant the intended account `role = 'admin'` with the SQL statement in README.md.
+- API CRUD/auth checks passed. Browser click-through is still pending because the browser access host was unavailable during the latest review.
+- `/api/auth/me` reads the current role from PostgreSQL, so granting admin permission no longer depends on an old role value in the session.
+
+## Previous Module: Admin Roles and Content APIs
 
 - Added and applied the additive `server/migrations/001_admin_content_fields.sql` migration for roles, publication flags and podcast cover URLs.
 - Added `/api/admin` routes protected by login and `role = 'admin'`. They support category/podcast/episode CRUD, summaries and takeaways.
 - Public APIs exclude unpublished catalogue records. Delete routes prevent removal of records that still have dependent episodes or user favorites.
-- Verified anonymous access (401), normal-user rejection (403), temporary admin CRUD and public visibility changes. Temporary test records were removed. Original row counts remain unchanged.
-- The admin dashboard page is not built yet. To grant admin access to a chosen account, register it and run the documented `UPDATE users SET role = 'admin' ...` statement.
+- Verified anonymous access (401), normal-user rejection (403), temporary admin CRUD and public visibility changes. Temporary test records were removed; counts returned to the values immediately before those tests.
+- Latest observed favorite count is 1; an earlier inspection recorded 2. The two-user test restored the count observed when that test began, and no existing user or favorite was intentionally changed. The difference between the separate observations is unexplained.
+- To grant admin access to a chosen account, register it and run the documented `UPDATE users SET role = 'admin' ...` statement.
 
 ## Previous Module: Dynamic Homepage
 
@@ -58,13 +68,15 @@ Modules 1-8 have been implemented in the project. Modules 6-8 were completed tog
 
 ## Local Setup
 
-PostgreSQL 19 is installed and the existing `echodigest` database is connected. A read-only inspection on 2026-12-24 found seven public tables: users, categories, podcasts, episodes, summaries, takeaways and favorites. Existing records were preserved. Start the app from `server/` with `npm.cmd start` and visit `http://localhost:3000/`. Do not recreate this database.
+PostgreSQL 19 is installed and the existing `echodigest` database is connected. It has the original users, categories, podcasts, episodes, summaries, takeaways and favorites tables plus the additive `saved_summaries` table. Existing records were preserved. Start the app from `server/` with `npm.cmd start` and visit `http://localhost:3000/`. Do not recreate this database.
+
+Personal summaries generated on `summarize.html` can now be saved to My Library. The additive `server/migrations/002_saved_generated_summaries.sql` migration was applied to the connected database and creates a `saved_summaries` table. The saved-summary API requires login and scopes list/delete operations by the session user's ID. The Library shows generated summaries alongside favorited episodes. The API save/list/delete flow passed; Gemini provider generation and browser click-through still need a manual check.
 
 Do not commit or share `server/.env`. `express-session` uses its in-memory development store, so sessions clear when the server restarts; this is suitable for this class project demo, not production hosting.
 
 ## Current Next Step
 
-Keep PostgreSQL for the whole project. The existing database and `pg` connection are working. The admin dashboard UI is the next module. Changes are not committed or pushed.
+Keep PostgreSQL for the whole project. The existing database and `pg` connection are working. Finish browser click-through of the admin dashboard when browser access is available. Changes are not committed or pushed.
 
 ## Added Podcast Summarizer
 

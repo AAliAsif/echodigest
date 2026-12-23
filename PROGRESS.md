@@ -5,9 +5,9 @@ Last updated: 2026-12-24
 ## Status
 
 - **Completed modules:** Modules 1-5.
-- **Database:** Existing PostgreSQL 19 database `echodigest` is connected and contains seven tables and existing rows. Preserve its data; no recreation is needed.
+- **Database:** Existing PostgreSQL 19 database `echodigest` is connected and now contains eight application tables, including the additive `saved_summaries` table. Existing rows were preserved.
 - **Previous module:** Homepage categories, featured episodes and summary preview now load from PostgreSQL-backed APIs.
-- **Latest module:** PostgreSQL admin roles and protected content APIs are implemented; the additive migration is applied. The admin page UI is not built yet.
+- **Latest module:** Admin roles, protected content APIs and the admin dashboard UI are implemented.
 - **GitHub push:** Not verified. No commit or push was made.
 
 ## Module Checklist
@@ -38,7 +38,26 @@ Last updated: 2026-12-24
 - Public catalogue APIs now hide unpublished categories, podcasts and episodes. Deletion endpoints reject records that still have dependent content or saved favorites.
 - Verified anonymous admin access returns 401, a normal account returns 403, and a temporary promoted admin can create/read/update/publish/delete temporary content through the APIs. Temporary test account/content was cleaned up.
 - Confirmed existing row counts remain categories 6, podcasts 6, episodes 6, summaries 6, takeaways 12, users 1 and favorites 2. JavaScript syntax checks passed.
-- The dashboard UI and selecting/promoting the real administrator account remain for the next module.
+- The real administrator account must be explicitly assigned role `admin` using the documented PostgreSQL update. No account was promoted during implementation.
+
+## Admin Dashboard UI - 2026-12-24
+
+- Added `client/admin.html` and `client/js/admin.js` with category, podcast, episode, summary and takeaway forms connected to protected PostgreSQL APIs.
+- Added edit/delete controls, publication toggles, cover image URL input, loading/errors, role checks, responsive styles, logout and an admin-only navigation shortcut.
+- Updated login redirect allowlist so an admin can return to `admin.html` after signing in.
+- The dashboard is available to an account with `role = 'admin'`. The existing account remains unchanged; promote the intended account using the SQL documented in README.md.
+
+## Final Integration Checks - 2026-12-24
+
+- All eight HTML pages and the admin assets returned HTTP 200 on a fresh server instance. PostgreSQL health and category, search, filter, episode summary/takeaway, invalid-ID and invalid-category checks passed.
+- Two temporary users registered and saved different episodes. Each saw only their own favorite; cross-user delete returned 404; logout made the favorites route return 401. Temporary users and their favorites were removed, restoring the original row counts.
+- Updated stale Explore/register/detail labels. The UI no longer claims podcast audio is not processed; the Summarize page still accurately says Gemini results are displayed but not automatically persisted.
+- Browser click-through of the Admin Dashboard remains unverified: browser access was unavailable in this session. API CRUD and authorization were tested separately.
+- `/api/auth/me` now refreshes the role from PostgreSQL, so an old session sees a newly granted admin role after the server reloads this code.
+- Final observed counts after test cleanup: categories 6, podcasts 6, episodes 6, summaries 6, takeaways 12, users 1 and favorites 1. The earlier inspection recorded 2 favorites; the two-user test preserved its own start count, but this review cannot attribute the difference from that earlier observation.
+- Added personal generated-summary storage. `server/migrations/002_saved_generated_summaries.sql` creates `saved_summaries` and an owner/date index additively; the migration was applied to the connected PostgreSQL database.
+- Added authenticated `GET/POST/DELETE /api/saved-summaries` and a Save to My Library action after generation. Generated summaries remain separate from admin-managed episode summaries and favorites.
+- API flow check passed with a temporary account: register, save generated text, fetch it for that account, remove it, and clean up the temporary user. Gemini generation and browser click-through were not retested in this change.
 
 ## Modules 6-8 - Completed Work
 
@@ -60,7 +79,7 @@ PostgreSQL is already configured and connected. Do not recreate the `echodigest`
 
 - Added a separate /summarize.html page for audio upload and direct HTTPS audio links.
 - Added Gemini server-side summary requests at /api/summarize/upload and /api/summarize/link using GEMINI_API_KEY from server/.env.
-- Supports MP3, M4A, WAV, OGG, WebM, AAC, and FLAC up to 20 MB. Generated summaries appear on screen and are not written to the fictional sample episode database.
+- Supports MP3, M4A, WAV, OGG, WebM, AAC, and FLAC up to 20 MB. Gemini-generated summaries appear on screen and are not automatically written to PostgreSQL. Admins can separately enter saved episode summaries through the dashboard.
 - Direct audio file links and public YouTube URLs are supported; Spotify page links need an audio file.
 - JavaScript syntax checks passed for the updated server and new client files. A live Gemini request was not re-run after the database migration.
 

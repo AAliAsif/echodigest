@@ -5,6 +5,7 @@ const path = require("path");
 const apiRoutes = require("./routes/api");
 const authRoutes = require("./routes/auth");
 const favoriteRoutes = require("./routes/favorites");
+const savedSummaryRoutes = require("./routes/savedSummaries");
 const summarizeRoutes = require("./routes/summarize");
 const adminRoutes = require("./routes/admin");
 const pool = require("./config/db");
@@ -39,6 +40,7 @@ app.get("/api/health", async function (req, res) {
 app.use("/api", apiRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/favorites", favoriteRoutes);
+app.use("/api/saved-summaries", savedSummaryRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/summarize", summarizeRoutes);
 
