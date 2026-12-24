@@ -52,10 +52,24 @@ document.addEventListener("DOMContentLoaded", async function () {
       const card = document.createElement("a");
       card.className = "episode-card episode-card-link";
       card.href = "podcast.html?id=" + encodeURIComponent(episode.id);
-      card.setAttribute("aria-label", "Read the sample summary for " + episode.title);
+      card.setAttribute("aria-label", "Read the episode summary for " + episode.title);
 
       const cover = document.createElement("div");
       cover.className = "cover cover-" + (episode.style || "business");
+      if (episode.coverImageUrl) {
+        try {
+          const imageUrl = new URL(episode.coverImageUrl);
+          if (imageUrl.protocol === "https:" || imageUrl.protocol === "http:") {
+            const image = document.createElement("img");
+            image.className = "cover-image";
+            image.src = imageUrl.href;
+            image.alt = episode.show ? episode.show + " cover" : "Podcast cover";
+            image.loading = "lazy";
+            image.addEventListener("error", function () { image.remove(); }, { once: true });
+            cover.append(image);
+          }
+        } catch (error) { /* Keep the generated category cover when the URL is invalid. */ }
+      }
       addText(cover, "p", "", episode.show);
       addText(cover, "strong", "", episode.category);
       const mark = addText(cover, "span", "", "•");

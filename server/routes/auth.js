@@ -21,8 +21,17 @@ function beginUserSession(req, user) {
   });
 }
 
-router.get("/me", function (req, res) {
-  res.json({ success: true, user: req.session.user || null });
+router.get("/me", async function (req, res) {
+  const sessionUser = req.session.user;
+  if (!sessionUser || !sessionUser.id) return res.json({ success: true, user: null });
+  const result = await pool.query("SELECT user_id, full_name, email, role FROM users WHERE user_id = $1 LIMIT 1", [sessionUser.id]);
+  if (!result.rowCount) {
+    req.session.user = null;
+    return res.json({ success: true, user: null });
+  }
+  const user = publicUser(result.rows[0]);
+  req.session.user = user;
+  res.json({ success: true, user: user });
 });
 
 router.post("/register", async function (req, res) {

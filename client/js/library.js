@@ -30,6 +30,19 @@ document.addEventListener("DOMContentLoaded", async function () {
     result.data.forEach(function (episode) {
       const card = element("article", "episode-card");
       const cover = element("div", "cover cover-" + (episode.style || "business"));
+      if (episode.coverImageUrl) {
+        try {
+          const imageUrl = new URL(episode.coverImageUrl);
+          if (imageUrl.protocol === "https:" || imageUrl.protocol === "http:") {
+            const image = element("img", "cover-image");
+            image.src = imageUrl.href;
+            image.alt = episode.show ? episode.show + " cover" : "Podcast cover";
+            image.loading = "lazy";
+            image.addEventListener("error", function () { image.remove(); }, { once: true });
+            cover.append(image);
+          }
+        } catch (error) { /* Keep the generated category cover when the URL is invalid. */ }
+      }
       cover.append(element("p", "", episode.show), element("strong", "", episode.category));
       const content = element("div", "episode-content");
       content.append(element("p", "episode-topic", episode.category), element("h2", "", episode.title), element("p", "", episode.description));

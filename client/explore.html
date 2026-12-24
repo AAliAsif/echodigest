@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore sample podcast episodes by topic or search for an idea you want to learn about.">
+  <meta name="description" content="Explore podcast episodes by topic or search for an idea you want to learn about.">
   <title>Explore Podcasts | EchoDigest</title>
   <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
@@ -36,13 +36,13 @@
       <div class="container">
         <p class="hero-kicker"><span></span> Your next good idea starts here</p>
         <h1>Explore podcasts</h1>
-        <p>Browse fictional sample episodes by topic or search for something you want to learn.</p>
+        <p>Browse episodes by topic or search the EchoDigest catalogue.</p>
       </div>
     </section>
 
     <section class="explore-content" aria-labelledby="browse-heading">
       <div class="container">
-        <h2 class="visually-hidden" id="browse-heading">Browse sample podcast episodes</h2>
+        <h2 class="visually-hidden" id="browse-heading">Browse podcast episodes</h2>
         <form class="search-form" role="search" id="episode-search-form">
           <label for="episode-search">Search episodes</label>
           <div class="search-row">
@@ -55,7 +55,7 @@
         <div class="filter-list" id="category-filters" aria-label="Filter episodes by category"></div>
 
         <div class="results-heading">
-          <h2>Sample episodes</h2>
+          <h2>Episodes</h2>
           <p id="results-count" aria-live="polite"></p>
         </div>
         <div class="episode-grid explore-grid" id="episode-results"></div>
@@ -69,7 +69,7 @@
           <p>Try another search or clear the selected topic.</p>
           <button type="button" class="button button-primary" id="empty-clear">Show all episodes</button>
         </div>
-        <p class="sample-note">These are fictional sample entries for the project. Full episode pages and summaries are planned for Module 4.</p>
+        <p class="sample-note">Episodes and categories are loaded from the PostgreSQL catalogue.</p>
       </div>
     </section>
   </main>

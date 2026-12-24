@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", function () {
     setMenu(!isOpen);
   });
 
-  navigation.querySelectorAll("a").forEach(function (link) {
+  navigation.querySelectorAll("a, button").forEach(function (link) {
     link.addEventListener("click", function () {
       setMenu(false);
     });
@@ -51,6 +51,23 @@ document.addEventListener("DOMContentLoaded", function () {
       setMenu(false);
     }
   });
+});
+
+// Show the admin shortcut only to accounts whose session contains the admin role.
+document.addEventListener("DOMContentLoaded", async function () {
+  const navigation = document.getElementById("main-nav");
+  if (!navigation || navigation.querySelector('a[href="admin.html"]')) return;
+  try {
+    const response = await fetch("/api/auth/me");
+    const result = await response.json();
+    if (!response.ok || !result.success || !result.user || result.user.role !== "admin") return;
+    const link = document.createElement("a");
+    link.href = "admin.html";
+    link.textContent = "Admin";
+    navigation.append(link);
+  } catch (error) {
+    // Public navigation remains usable when the account endpoint is unavailable.
+  }
 });
 
 // Load homepage content from PostgreSQL-backed Express APIs.
@@ -113,6 +130,20 @@ document.addEventListener("DOMContentLoaded", function () {
     const slug = /^[a-z0-9-]+$/.test(episode.style || "") ? episode.style : "default";
     const cover = document.createElement("div");
     cover.className = "cover cover-" + slug;
+    if (episode.coverImageUrl) {
+      try {
+        const imageUrl = new URL(episode.coverImageUrl);
+        if (imageUrl.protocol === "https:" || imageUrl.protocol === "http:") {
+          const image = document.createElement("img");
+          image.className = "cover-image";
+          image.src = imageUrl.href;
+          image.alt = episode.show ? episode.show + " cover" : "Podcast cover";
+          image.loading = "lazy";
+          image.addEventListener("error", function () { image.remove(); }, { once: true });
+          cover.append(image);
+        }
+      } catch (error) { /* Keep the generated category cover when the URL is invalid. */ }
+    }
     addText(cover, "p", "", episode.show || "EchoDigest episode");
     addText(cover, "strong", "", episode.category || "Podcast");
     addText(cover, "span", "", "•").setAttribute("aria-hidden", "true");

@@ -31,20 +31,33 @@ document.addEventListener("DOMContentLoaded", async function () {
     document.title = episode.title + " | EchoDigest";
 
     const heading = make("header", "podcast-heading");
+    if (episode.coverImageUrl) {
+      try {
+        const imageUrl = new URL(episode.coverImageUrl);
+        if (imageUrl.protocol === "https:" || imageUrl.protocol === "http:") {
+          const image = make("img", "podcast-cover");
+          image.src = imageUrl.href;
+          image.alt = episode.show ? episode.show + " cover" : "Podcast cover";
+          image.loading = "lazy";
+          image.addEventListener("error", function () { image.remove(); }, { once: true });
+          heading.append(image);
+        }
+      } catch (error) { /* The detail page remains usable with its text if the image URL is invalid. */ }
+    }
     heading.append(make("p", "episode-topic", episode.category));
     heading.append(make("h1", "", episode.title));
     heading.append(make("p", "podcast-show", episode.show));
     const meta = make("div", "episode-meta detail-meta");
     meta.append(make("span", "", (episode.duration || "?") + " minute episode"));
     meta.append(make("strong", "", (episode.readTime || 5) + " minute read"));
-    heading.append(meta, make("p", "sample-label", "Fictional sample content · Manually written for this project"));
+    heading.append(meta);
     detail.append(heading);
 
     const summarySection = make("article", "summary-panel");
     summarySection.setAttribute("aria-labelledby", "summary-heading");
     summarySection.append(make("h2", "", "Episode summary"));
     summarySection.firstElementChild.id = "summary-heading";
-    (episode.summary || "No sample summary is available yet.").split(/\n\s*\n/).forEach(function (paragraph) {
+    (episode.summary || "No summary is available yet.").split(/\n\s*\n/).forEach(function (paragraph) {
       summarySection.append(make("p", "", paragraph));
     });
     detail.append(summarySection);
@@ -100,7 +113,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       favoritePanel.append(signIn);
     }
     detail.append(favoritePanel);
-    detail.append(make("p", "content-note", "This is manually written sample content. EchoDigest does not process podcast audio or generate AI summaries."));
+    detail.append(make("p", "content-note", "This episode summary and its key takeaways are stored in the EchoDigest PostgreSQL catalogue."));
   } catch (error) {
     detail.replaceChildren(make("section", "missing-episode", error.message || "Could not load this episode."));
   }
